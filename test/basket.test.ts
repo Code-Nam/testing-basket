@@ -12,6 +12,12 @@ test("Calcul total du panier", () => {
     expect(basket.totalPrice()).toBe(3.0);
 });
 
+test('Réduction de 10% pour le panier total supérieur à 100', () => {
+    const basket = new Basket();
+    basket.addItem({ name: "Expensive Item", price: 120.0 });
+    expect(basket.totalPrice()).toBe(108.0);
+});
+
 class Basket {
     private items: { name: string; price: number }[];
 
@@ -32,6 +38,10 @@ class Basket {
         this.items.forEach(item => {
             total += item.price;
         });
+
+        if (total > 100) {
+            total *= 0.9;
+        }
         return total;
     }
 }
