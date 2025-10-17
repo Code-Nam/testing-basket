@@ -18,6 +18,13 @@ test('Réduction de 10% pour le panier total supérieur à 100', () => {
     expect(basket.totalPrice()).toBe(108.0);
 });
 
+test('Le panier renvoie un total exact même avec plusieurs articles', () => {
+    const basket = new Basket();
+    basket.addItem({ name: "Item 1", price: 50.0 });
+    basket.addItem({ name: "Item 2", price: 60.0 });
+    expect(basket.totalPrice()).toBe(99.0);
+});
+
 class Basket {
     private items: { name: string; price: number }[];
 
